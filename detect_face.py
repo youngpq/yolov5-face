@@ -209,15 +209,30 @@ def detect(
 
 
 if __name__ == '__main__':
+    # 从 config.py 加载默认配置
+    try:
+        import config as cfg
+        _default_weights = cfg.WEIGHTS
+        _default_source = cfg.SOURCE
+        _default_img_size = cfg.IMG_SIZE
+        _default_view_img = cfg.VIEW_IMG
+        _default_save_img = cfg.SAVE_IMG
+    except (ImportError, AttributeError):
+        _default_weights = 'runs/train/exp5/weights/last.pt'
+        _default_source = '0'
+        _default_img_size = 640
+        _default_view_img = False
+        _default_save_img = False
+
     parser = argparse.ArgumentParser()
-    parser.add_argument('--weights', nargs='+', type=str, default='runs/train/exp5/weights/last.pt', help='model.pt path(s)')
-    parser.add_argument('--source', type=str, default='0', help='source')  # file/folder, 0 for webcam
-    parser.add_argument('--img-size', type=int, default=640, help='inference size (pixels)')
+    parser.add_argument('--weights', nargs='+', type=str, default=_default_weights, help='model.pt path(s)')
+    parser.add_argument('--source', type=str, default=_default_source, help='source')  # file/folder, 0 for webcam
+    parser.add_argument('--img-size', type=int, default=_default_img_size, help='inference size (pixels)')
     parser.add_argument('--project', default=ROOT / 'runs/detect', help='save results to project/name')
     parser.add_argument('--name', default='exp', help='save results to project/name')
     parser.add_argument('--exist-ok', action='store_true', help='existing project/name ok, do not increment')
-    parser.add_argument('--save-img', action='store_true', help='save results')
-    parser.add_argument('--view-img', action='store_true', help='show results')
+    parser.add_argument('--save-img', action='store_true', default=_default_save_img, help='save results')
+    parser.add_argument('--view-img', action='store_true', default=_default_view_img, help='show results')
     opt = parser.parse_args()
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

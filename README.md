@@ -1,3 +1,5 @@
+> **注意：本项目基于 [deepcam-cn/yolov5-face](https://github.com/deepcam-cn/yolov5-face) 修改，原作者保留所有权利。**
+
 ## What's New
 
 **2024.04** [ncnn-android-yolov8-face](https://github.com/derronqi/ncnn-android-yolov8-face)
